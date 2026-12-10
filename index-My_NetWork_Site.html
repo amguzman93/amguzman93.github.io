@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Your Name] | Network &amp; Systems Portfolio</title>
+<meta name="description" content="IT professional building toward network engineering. Labs, automation scripts, and write-ups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* EDIT HERE: change these four colors to restyle the whole site */
+:root{
+  --bg:#EEF3F6; --ink:#14263A; --muted:#4D6378; --line:#9DB1C2;
+  --accent:#0B6E80; --ok:#2F8F46; --panel:#E1EAF0;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F1C2A; --ink:#E6EEF4; --muted:#9DB1C2; --line:#35506A; --accent:#5FC3D6; --ok:#6FD08A; --panel:#17293B}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Public Sans",system-ui,sans-serif}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.02em}
+h2{font-size:1.9rem;margin-bottom:20px}
+h3{font-size:1.25rem}
+header.top{padding:20px 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font:700 1.1rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--ink)}
+nav a{margin-left:20px;color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding:36px 0 56px}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34ch;margin:18px 0 26px}
+.btn{display:inline-block;padding:12px 22px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;border-radius:6px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line);margin-left:10px}
+/* Topology: the nav doubles as a network map */
+.topo{width:100%;height:auto}
+.topo .link{stroke:var(--line);stroke-width:2;fill:none;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.4s .2s ease forwards}
+.topo .node rect{fill:var(--panel);stroke:var(--ink);stroke-width:2;transition:fill .2s}
+.topo a:hover rect,.topo a:focus-visible rect{fill:var(--accent)}
+.topo a:hover text,.topo a:focus-visible text{fill:var(--bg)}
+.topo text{font:600 14px "Public Sans",sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.topo .dot{fill:var(--ok)}
+@keyframes draw{to{stroke-dashoffset:0}}
+section{padding:48px 0;border-top:2px solid var(--line)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.about p{margin:0 0 14px;max-width:60ch}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-weight:600}
+.facts span{color:var(--muted);font-size:.95rem}
+.proj{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.proj p{margin:6px 0 0;max-width:62ch;color:var(--muted)}
+.proj .tags{margin-top:8px;font-size:.9rem}
+.status{align-self:start;font-weight:600;font-size:.9rem;padding:4px 12px;border-radius:99px;border:2px solid var(--line);white-space:nowrap}
+.status.live{border-color:var(--ok);color:var(--ok)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.skills h3{margin-bottom:8px}
+.skills ul{margin:0;padding-left:18px;color:var(--muted)}
+.skills li{margin:4px 0}
+.contact p{max-width:52ch}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;border-top:2px solid var(--line)}
+@media (max-width:760px){
+  .hero,.about{grid-template-columns:1fr}
+  nav a{margin:0 16px 0 0}
+  .proj{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .topo .link{animation:none;stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">[Your Name]</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <h1>Keeping networks up, and learning to design them.</h1>
+      <p class="lead">I'm an IT professional moving toward network engineering. Here is the lab work, automation, and documentation I build along the way.</p>
+      <a class="btn" href="#projects">See my projects</a>
+      <a class="btn alt" href="[LINK-TO-YOUR-RESUME.pdf]">Download resume</a>
+    </div>
+
+    <!-- Each device is a link to a section -->
+    <svg class="topo" viewBox="0 0 420 340" role="img" aria-label="Network map linking to the About, Projects, Skills and Contact sections">
+      <path class="link" d="M210 80 L210 160"/>
+      <path class="link" d="M210 160 L80 250"/>
+      <path class="link" d="M210 160 L340 250"/>
+      <path class="link" d="M210 160 L210 270"/>
+      <g class="node"><a href="#about"><rect x="150" y="40" width="120" height="44" rx="6"/><text x="210" y="67">About</text></a></g>
+      <g class="node"><a href="#projects"><rect x="150" y="136" width="120" height="44" rx="6"/><text x="210" y="163">Projects</text></a></g>
+      <g class="node"><a href="#skills"><rect x="20" y="230" width="120" height="44" rx="6"/><text x="80" y="257">Skills</text></a></g>
+      <g class="node"><a href="#contact"><rect x="280" y="230" width="120" height="44" rx="6"/><text x="340" y="257">Contact</text></a></g>
+      <circle class="dot" cx="262" cy="46" r="5"/>
+      <text x="210" y="320" style="font-weight:500;fill:var(--muted)">All links up</text>
+    </svg>
+  </div>
+
+  <section id="about">
+    <div>
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <!-- EDIT: write 2-3 short paragraphs in your own words -->
+          <p>I work in IT support at an agency, where I handle hands-on network management, Windows domain environments, and software troubleshooting. [Add one sentence about a problem you're proud of solving.]</p>
+          <p>My goal is a network engineer role. I'm building toward it with home labs, scripting, and certification study, and I share the results here.</p>
+          <p>I'm looking for a team that values growth and flexibility, and I'm open to remote and hybrid roles.</p>
+        </div>
+        <ul class="facts">
+          <li><b>Based in</b><span>Georgia, USA</span></li>
+          <li><b>Working toward</b><span>[CCNA / Network+: add your target and date]</span></li>
+          <li><b>Currently</b><span>Learning network automation with Python</span></li>
+          <li><b>Open to</b><span>Network admin, NOC, and junior network engineer roles</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <!-- EDIT: replace each block as you finish a project. Link "View on GitHub" to the real repo. -->
+    <div class="proj">
+      <div>
+        <h3>Multi-VLAN campus lab</h3>
+        <p>A virtual network with VLANs, inter-VLAN routing, OSPF, ACLs, and NAT. Includes a topology diagram and the full configs.</p>
+        <div class="tags">GNS3 or EVE-NG · Cisco IOS · [View on GitHub]</div>
+      </div>
+      <span class="status">In progress</span>
+    </div>
+    <div class="proj">
+      <div>
+        <h3>Config backup script</h3>
+        <p>A Python script that logs in to a list of switches and routers, saves their running configs, and flags changes between runs.</p>
+        <div class="tags">Python · Netmiko · [View on GitHub]</div>
+      </div>
+      <span class="status">Planned</span>
+    </div>
+    <div class="proj">
+      <div>
+        <h3>Active Directory home lab</h3>
+        <p>A Windows Server domain with DNS, DHCP, and Group Policy, monitored with a free tool, plus a runbook for common user issues.</p>
+        <div class="tags">Windows Server · AD · Zabbix or LibreNMS · [View on GitHub]</div>
+      </div>
+      <span class="status">Planned</span>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <!-- EDIT: only list what you can speak to in an interview -->
+    <div class="skills">
+      <div>
+        <h3>Networking</h3>
+        <ul><li>TCP/IP, DNS, DHCP</li><li>VLANs and switching</li><li>Routing basics</li><li>Troubleshooting connectivity</li></ul>
+      </div>
+      <div>
+        <h3>Systems</h3>
+        <ul><li>Windows domain environments</li><li>Active Directory and Group Policy</li><li>Software troubleshooting</li><li>End-user support</li></ul>
+      </div>
+      <div>
+        <h3>Growing</h3>
+        <ul><li>Python for network automation</li><li>Git and GitHub</li><li>Network documentation</li><li>[Your certification in progress]</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Hiring for a network or systems role, or want to talk shop? Email me and I'll reply within two business days.</p>
+    <p><a class="btn" href="mailto:[you@example.com]">Email me</a>
+       <a class="btn alt" href="[YOUR-LINKEDIN-URL]">LinkedIn</a>
+       <a class="btn alt" href="[YOUR-GITHUB-URL]">GitHub</a></p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="yr">2026</span> [Your Name]. Lab content is sanitized and contains no employer data.</div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
